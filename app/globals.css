@@ -1,0 +1,492 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens for Haddar Bijoux luxury jewelry brand */
+  --background: oklch(0.97 0.005 85); /* Off-White #F7F6F4 */
+  --foreground: oklch(0.11 0 0); /* Deep Charcoal #0B0B0B */
+  --card: oklch(1 0 0); /* Pure White for product cards */
+  --card-foreground: oklch(0.11 0 0); /* Deep Charcoal for card text */
+  --popover: oklch(1 0 0); /* White for popovers */
+  --popover-foreground: oklch(0.11 0 0); /* Deep Charcoal for popover text */
+  --primary: oklch(0.11 0 0); /* Deep Charcoal for primary buttons */
+  --primary-foreground: oklch(0.97 0.005 85); /* Off-White for button text */
+  --secondary: oklch(0.72 0.12 85); /* Warm Gold #C9A74D for accents */
+  --secondary-foreground: oklch(0.11 0 0); /* Deep Charcoal for secondary text */
+  --muted: oklch(0.55 0.01 250); /* Muted gray for subtle text */
+  --muted-foreground: oklch(0.45 0.01 250); /* Darker muted for better contrast */
+  --accent: oklch(0.72 0.12 85); /* Warm Gold for highlights */
+  --accent-foreground: oklch(0.11 0 0); /* Deep Charcoal for accent text */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for errors */
+  --destructive-foreground: oklch(0.985 0 0); /* White for destructive text */
+  --border: oklch(0.9 0.005 85); /* Light border color */
+  --input: oklch(1 0 0); /* White for input fields */
+  --ring: oklch(0.72 0.12 85 / 0.5); /* Semi-transparent gold for focus rings */
+  --chart-1: oklch(0.9 0.005 85); /* Light gray for charts */
+  --chart-2: oklch(0.72 0.12 85); /* Warm Gold for chart highlights */
+  --chart-3: oklch(0.11 0 0); /* Deep Charcoal for chart text */
+  --chart-4: oklch(0.97 0.005 85); /* Off-White for chart backgrounds */
+  --chart-5: oklch(0.55 0.01 250); /* Gray for additional chart elements */
+  --radius: 0.5rem; /* Rounded corners for luxury feel */
+  --sidebar: oklch(1 0 0); /* White for sidebar */
+  --sidebar-foreground: oklch(0.11 0 0); /* Deep Charcoal for sidebar text */
+  --sidebar-primary: oklch(0.72 0.12 85); /* Warm Gold for sidebar highlights */
+  --sidebar-primary-foreground: oklch(0.11 0 0); /* Deep Charcoal for sidebar primary text */
+  --sidebar-accent: oklch(0.97 0.005 85); /* Off-White for sidebar accents */
+  --sidebar-accent-foreground: oklch(0.11 0 0); /* Deep Charcoal for sidebar accent text */
+  --sidebar-border: oklch(0.9 0.005 85); /* Light gray for sidebar borders */
+  --sidebar-ring: oklch(0.72 0.12 85 / 0.5); /* Semi-transparent gold for sidebar focus rings */
+}
+
+.dark {
+  /* Dark mode tokens maintaining luxury aesthetic */
+  --background: oklch(0.11 0 0); /* Deep Charcoal background */
+  --foreground: oklch(0.97 0.005 85); /* Off-White text */
+  --card: oklch(0.15 0 0); /* Slightly lighter charcoal for cards */
+  --card-foreground: oklch(0.97 0.005 85); /* Off-White for card text */
+  --popover: oklch(0.15 0 0); /* Dark popover background */
+  --popover-foreground: oklch(0.97 0.005 85); /* Light popover text */
+  --primary: oklch(0.72 0.12 85); /* Warm Gold for primary in dark mode */
+  --primary-foreground: oklch(0.11 0 0); /* Deep Charcoal for primary text */
+  --secondary: oklch(0.25 0 0); /* Dark secondary background */
+  --secondary-foreground: oklch(0.97 0.005 85); /* Light secondary text */
+  --muted: oklch(0.25 0 0); /* Dark muted background */
+  --muted-foreground: oklch(0.7 0.005 85); /* Light muted text */
+  --accent: oklch(0.72 0.12 85); /* Warm Gold accent */
+  --accent-foreground: oklch(0.11 0 0); /* Dark accent text */
+  --destructive: oklch(0.577 0.245 27.325); /* Red for errors */
+  --destructive-foreground: oklch(0.985 0 0); /* White for destructive text */
+  --border: oklch(0.25 0 0); /* Dark border */
+  --input: oklch(0.25 0 0); /* Dark input background */
+  --ring: oklch(0.72 0.12 85 / 0.5); /* Gold focus ring */
+  --chart-1: oklch(0.25 0 0); /* Dark chart background */
+  --chart-2: oklch(0.72 0.12 85); /* Gold chart highlights */
+  --chart-3: oklch(0.97 0.005 85); /* Light chart text */
+  --chart-4: oklch(0.15 0 0); /* Dark chart elements */
+  --chart-5: oklch(0.55 0.01 250); /* Gray chart accents */
+  --sidebar: oklch(0.15 0 0); /* Dark sidebar */
+  --sidebar-foreground: oklch(0.97 0.005 85); /* Light sidebar text */
+  --sidebar-primary: oklch(0.72 0.12 85); /* Gold sidebar highlights */
+  --sidebar-primary-foreground: oklch(0.11 0 0); /* Dark sidebar primary text */
+  --sidebar-accent: oklch(0.25 0 0); /* Dark sidebar accent */
+  --sidebar-accent-foreground: oklch(0.97 0.005 85); /* Light sidebar accent text */
+  --sidebar-border: oklch(0.25 0 0); /* Dark sidebar border */
+  --sidebar-ring: oklch(0.72 0.12 85 / 0.5); /* Gold sidebar focus ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Adding luxury animations and micro-interactions */
+@layer utilities {
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Luxury fade-in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-delayed {
+    animation: fadeIn 1.2s ease-out 0.3s both;
+  }
+
+  /* Enhanced glassmorphic effects for modern UI */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-card-strong {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .glass-nav {
+    background: rgba(247, 246, 244, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Modern floating button effects */
+  .floating-action {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .floating-action::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .floating-action:hover::before {
+    left: 100%;
+  }
+
+  .floating-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Enhanced card hover effects with depth */
+  .card-modern {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-modern::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(201, 167, 77, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-modern:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-modern:hover::after {
+    opacity: 1;
+  }
+
+  /* Modern text reveal animations */
+  .text-reveal {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .text-reveal::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: translateX(-100%);
+    animation: textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  }
+
+  @keyframes textReveal {
+    0% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Smooth morphing buttons */
+  .btn-morph {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-morph::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-morph:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Luxury scale hover effects */
+  .hover-scale {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .hover-scale-sm {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-scale-sm:hover {
+    transform: scale(1.05);
+  }
+
+  /* Luxury shadow effects */
+  .hover-shadow-luxury {
+    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-shadow-luxury:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Smooth image loading */
+  .image-blur-up {
+    filter: blur(5px);
+    transition: filter 0.3s ease-out;
+  }
+
+  .image-blur-up.loaded {
+    filter: blur(0);
+  }
+
+  /* Luxury button press effect */
+  .btn-press {
+    transition: transform 0.1s ease-in-out;
+  }
+
+  .btn-press:active {
+    transform: scale(0.98);
+  }
+
+  /* Stagger animation for lists */
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: staggerIn 0.6s ease-out forwards;
+  }
+
+  .stagger-item:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .stagger-item:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .stagger-item:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .stagger-item:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .stagger-item:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  .stagger-item:nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  /* Parallax scroll effect */
+  .parallax-slow {
+    transform: translateY(var(--scroll-y, 0));
+  }
+
+  /* Luxury glow effect */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(201, 167, 77, 0.3);
+    transition: box-shadow 0.3s ease-out;
+  }
+
+  .glow-accent:hover {
+    box-shadow: 0 0 30px rgba(201, 167, 77, 0.5);
+  }
+
+  /* Smooth focus rings */
+  .focus-ring-luxury {
+    transition: box-shadow 0.2s ease-out;
+  }
+
+  .focus-ring-luxury:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 167, 77, 0.3);
+  }
+
+  /* Modern loading states */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Smooth page transitions with blur */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Luxury loading shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 0px, #e0e0e0 40px, #f0f0f0 80px);
+  background-size: 200px;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  opacity: 0.8;
+}
